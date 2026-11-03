@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="navigation">
+        <h2>Task flow</h2>
+        <a href="/logout">Log out</a>
+    </div>
+
+    <h1>Welcome, {{ username }}!</h1>
+    <p>Let's get things done today.</p>
+
+    <div class="card">
+
+        <h2>Add a new task</h2>
+
+        <form action="/add_task" method="POST">
+
+            <input
+                type="text"
+                name="task"
+                placeholder="What do you need to do?"
+                required
+            >
+
+            <button type="submit">+ Add task</button>
+
+        </form>
+    </div>
+
+    <div class="card">
+
+        <h2>My tasks</h2>
+
+        {% if tasks %}
+            {% for task in tasks %}
+                <div class="task">
+                    <div class="task-text">
+                        {% if task[2] == 1 %}
+                            <span class="task-completed">
+                                {{ task[1] }}
+                            </span>
+                        {% else %}
+                            {{ task[1] }}
+                        {% endif %}
+                    </div>
+
+                    <div class="task-actions">
+                         <form action="/complete_task/{{ task[0] }}" method="POST">
+                             <button type="submit" class="secondary">
+                                 {% if task[2] == 1 %}
+                                    Undo
+                                 {% else %}
+                                    Complete
+                                 {% endif %}
+                             </button>
+                         </form>
+
+                        <form action="/edit_task/{{ task[0] }}" method="GET">
+                            <button type="submit">Edit</button>
+                        </form>
+
+                        <form action="/delete_task/{{ task[0] }} " method="POST">
+                            <button type="submit" class="danger">Delete</button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>You don't have any tasks yet. Add your first one above!</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

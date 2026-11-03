@@ -1,0 +1,11 @@
+.venv
+venv/
+__pycache__/
+*.pyc
+
+todo.db
+*.db
+
+.env
+.idea/
+.DS_Storeg
