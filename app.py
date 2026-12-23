@@ -1,7 +1,6 @@
 
 import os
 import sqlite3
-from asyncio import tasks
 
 from flask import Flask, render_template, request, session, url_for, redirect
 from database import create_tables, DATABASE_PATH
@@ -81,14 +80,13 @@ def dashboard():
     with sqlite3.connect(DATABASE_PATH) as connection:
 
         tasks = connection.execute("""
-            SELECT id, task, completed
+            SELECT id, task, completed, priority
             FROM tasks
             WHERE user_id = ?
             ORDER BY id DESC
         """, (session["user_id"],)).fetchall()
 
-    return render_template(
-        "dashboard.html",
+    return render_template("dashboard.html",
         username=session["username"],
         tasks=tasks
     )
@@ -102,7 +100,7 @@ def logout():
     #Send the user back to the home page
     return redirect(url_for("home"))
 
-@app.route("/add_task", methods=["GET", "POST"])
+@app.route("/add_task", methods=["POST"])
 def add_task():
 
     #Check weather the user is logged in
@@ -110,7 +108,11 @@ def add_task():
         return redirect(url_for("login"))
 
     #get the task from submitted form
-    task = request.form["task"].strip()
+    task = request.form.get("task", "").strip()
+    priority = request.form.get("priority", "Medium")
+
+    if priority not in ["Low", "Medium", "High"]:
+        priority = "Medium"
 
     #don't save an empty task
     if not task:
@@ -119,9 +121,9 @@ def add_task():
     #Save the task in the database
     with sqlite3.connect(DATABASE_PATH) as connection:
         connection.execute("""
-        INSERT INTO tasks (user_id, task)
-        VALUES (?, ?)
-        """, (session["user_id"], task))
+            INSERT INTO tasks (user_id, task, priority)
+            VALUES (?, ?, ?)
+        """, (session["user_id"], task, priority))
 
     return redirect(url_for ("dashboard"))
 
@@ -230,7 +232,7 @@ def edit_task(task_id):
 
         #check wether the task exists
         if task is None:
-            return render_template(url_for("dashboard"))
+            return redirect(url_for("dashboard"))
 
         #udate the task when the form is submitted
         if request.method == "POST":

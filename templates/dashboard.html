@@ -3,31 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Dashboard</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>TaskFlow | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
 </head>
 <body>
 <div class="container">
+
     <div class="navigation">
-        <h2>Task flow</h2>
-        <a href="/logout">Log out</a>
+        <div class="logo"TASKFLOW.></div>
+        <a href="/logout">Log out ↗</a>
     </div>
 
-    <h1>Welcome, {{ username }}!</h1>
-    <p>Let's get things done today.</p>
+    <h1>Welcome back, {{ username }}.</h1>
+    <p>Your space. Your priorities. Your progress</p>
 
     <div class="card">
-
-        <h2>Add a new task</h2>
-
+        <h2>Create a new task</h2>
         <form action="/add_task" method="POST">
-
             <input
                 type="text"
                 name="task"
-                placeholder="What do you need to do?"
+                placeholder="What do you need to be done?"
                 required
             >
 
@@ -38,29 +34,32 @@
 
     <div class="card">
 
-        <h2>My tasks</h2>
+        <h2>Your tasks</h2>
 
         {% if tasks %}
             {% for task in tasks %}
                 <div class="task">
                     <div class="task-text">
-                        {% if task[2] == 1 %}
-                            <span class="task-completed">
+
+                        <span class="task-name {% if task[2] == 1 %}task-completed{% endif %}">
                                 {{ task[1] }}
-                            </span>
+                        </span>
+
+                        {% if task[2] == 1 %}
+                            <span class="task-status completed-status">COMPLETED</span>
                         {% else %}
-                            {{ task[1] }}
+                            <span class="task-status pending-status">IN PROGRESS</span>
                         {% endif %}
+
+                        <span class="task-priority">
+                            {{ task[3] }}
+                        </span>
                     </div>
 
                     <div class="task-actions">
                          <form action="/complete_task/{{ task[0] }}" method="POST">
                              <button type="submit" class="secondary">
-                                 {% if task[2] == 1 %}
-                                    Undo
-                                 {% else %}
-                                    Complete
-                                 {% endif %}
+                                 {% if task[2] == 1 %}Udo{%else %}Complete{% endif %}
                              </button>
                          </form>
 
@@ -80,7 +79,7 @@
 
         {% else %}
 
-            <p>You don't have any tasks yet. Add your first one above!</p>
+            <p>You don't have any tasks yet. Create your first one above!</p>
         {% endif %}
 
     </div>
