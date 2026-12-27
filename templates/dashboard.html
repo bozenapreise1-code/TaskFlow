@@ -24,7 +24,11 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <input type="text" name="task" placeholder="What do you need to be done?" required>
-
+            <select name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
             <button type="submit">+ Add task</button>
 
         </form>

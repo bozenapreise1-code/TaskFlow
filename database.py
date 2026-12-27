@@ -18,7 +18,7 @@ def get_connection():
 
 def create_tables():
 
-    with get_connection as connection:
+    with get_connection() as connection:
 
         #Create users table
         connection.execute("""

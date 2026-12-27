@@ -39,7 +39,7 @@ def login():
         password = request.form["password"]
 
         #find the account in the database
-        with sqlite3.connect(get_connection) as connection:
+        with get_connection() as connection:
 
             user = connection.execute("""
             SELECT id, username, password_hash
@@ -66,7 +66,7 @@ def login():
         else:
             return render_template(
                 "login.html",
-                message = "Username and password are required."
+                message = "Invalid Username or password."
             )
     return render_template("login.html")
 
@@ -77,7 +77,7 @@ def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(get_connection) as connection:
+    with get_connection() as connection:
 
         tasks = connection.execute("""
             SELECT id, task, completed, priority
@@ -119,7 +119,7 @@ def add_task():
         return redirect(url_for("dashboard"))
 
     #Save the task in the database
-    with sqlite3.connect(get_connection) as connection:
+    with get_connection() as connection:
         connection.execute("""
             INSERT INTO tasks (user_id, task, priority)
             VALUES (?, ?, ?)
@@ -158,7 +158,7 @@ def register():
 
         try:
             #connect to SQLite database
-            with sqlite3.connect(get_connection) as connection:
+            with get_connection() as connection:
 
                 #insert the new account
                 connection.execute("""
@@ -186,7 +186,7 @@ def complete_task(task_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(get_connection) as connection:
+    with get_connection() as connection:
 
         connection.execute("""
         UPDATE tasks
@@ -205,7 +205,7 @@ def delete_task(task_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(get_connection) as connection:
+    with get_connection() as connection:
 
         connection.execute("""
             DELETE FROM tasks
@@ -221,7 +221,7 @@ def edit_task(task_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(get_connection) as connection:
+    with get_connection() as connection:
 
         #find the task, but only if it belongs to this user
         task = connection.execute("""

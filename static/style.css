@@ -450,3 +450,11 @@ body::after {
         right: -35px;
     }
 }
+select {
+    padding: 12px;
+    margin-right: 10px;
+    color: whitesmoke;
+    background: #1b1d21;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+}
