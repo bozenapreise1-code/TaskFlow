@@ -4,31 +4,21 @@
     <meta charset="UTF-8">
     <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
     <title>Create Account</title>
-
-     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 <body>
+<div class="container">
     <h1> Create an Account</h1>
 
     <form action="/register" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="username">Username:</label>
-        <input
-        type="text"
-        id="username"
-        name="username"
-        required
-    >
+        <input type="text" id="username" name="username" required>
 
-    <br><br>
-
-    <label for="password"> Password: </label>
-    <input
-        type="password" id="password" name="password" required>
-
-    <br><br>
+    <label for="password"> Password ( at least 8 characters) </label>
+    <input type="password" id="password" name="password" minlength="8" required>
 
     <button type="submit">Register </button>
 </form>
@@ -37,6 +27,8 @@
         <p>{{ message }}</p>
     {% endif %}
 
-    <p><a href="/">Back to home</a></p>
+    <p><a href="/login">Already have an account? Log in</a></p>
+    <p><a href="/">Back to home</a> </p>
+</div>
 </body>
 </html>

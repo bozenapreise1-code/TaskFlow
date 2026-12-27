@@ -4,26 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Task</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 <body>
-
+<div class="container">
     <h1>Edit Your Task</h1>
 
     <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
       <label for="task">Task description:</label>
-
-      <input
-        type="text"
-        id="task"
-        name="task"
-        value="{{ task }}"
-        required
-      >
+        <input type="text" id="task" name="task" value="{{ task }}" required>
 
       <button type="submit">Save Changes</button>
 
@@ -32,6 +24,6 @@
     <p>
       <a href="/dashboard">Cancel and go back</a>
     </p>
-
+</div>
 </body>
 </html>

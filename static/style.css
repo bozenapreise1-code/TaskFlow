@@ -34,7 +34,7 @@ body {
 
 /* FLOATING 3D SPHERES */
 
-body::before
+body::before,
 body::after {
     content: "";
     position: fixed;
@@ -81,7 +81,7 @@ body::after {
         #050506 100%);
 
     box-shadow:
-        inset -15px -15px 25px #050506,
+        inset -18px -20px 35px #050506,
         inset 8px 8px 20px rgba(255, 255, 255, 0.16),
         0 20px 55px rgba(0, 0, 0, 0.8);
 
@@ -247,6 +247,13 @@ button.secondary {
 
 /* Task Items */
 
+button.danger {
+    color: #ffffff;
+    background: #c62828;
+    border: 1px solid #e53935;
+    box-shadow: none;
+}
+
 .task {
     display: flex;
     align-items: center;
@@ -330,7 +337,7 @@ body::after {
     z-index: 0;
     pointer-events: none;
     position: fixed;
-    opacity: 1;
+    opacity: 0.35;
     filter: none;
 }
 
@@ -354,7 +361,7 @@ body::before {
             #000 100%
         );
 box-shadow:
-    inset -35px -35px 55px rgba(0,0,0,0.95),
+    inset -20px -35px 55px rgba(0,0,0,0.95),
     inset 12px 12px 25px rgba(255,255,255,0.35),
     0 35px 90px rgba(0,0,0,0.9),
     0 0 50px rgba(180, 185, 195, 0.08);
@@ -383,7 +390,7 @@ body::after {
         inset -25px -25px 45px rgba(0,0,0,0.95),
         inset 10px 10px 20px rgba(255,255,255,0.3),
         0 30px 65px rgba(0,0,0,0.9),
-        0  35px rgba(180,185,195,0.08);
+        0 0 35px rgba(180,185,195,0.08);
 }
 
 /* Keep dashboard above decorative spheres */

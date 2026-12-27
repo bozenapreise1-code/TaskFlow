@@ -11,14 +11,20 @@ This is my first project. I built it to learn more about backend development and
 ## Features
 
 - Register, log in and log out
-- Passwords are stored as hashes, not plain text
 - Create, view, edit and delete tasks
 - Mark tasks as completed, or undo it
 - Users can only see and change their own tasks
 
+## Security
+
+- Passwords are stored as hashes, not plain text
+- Forms are protected against CSRF attacks
+- Debug mode is off by default
+- The secret key is not stored in the code
+
 ## Built with
 
-Python, Flask, SQLite, Jinja2, HTML and CSS.
+Python, Flask, Flask-WTF, SQLite, Jinja2, HTML and CSS.
 
 ## Run it locally
 
@@ -35,11 +41,21 @@ python3 app.py
 
 Then open http://127.0.0.1:5000 in your browser. The database is created automatically on first start.
 
-This setup is for local development only. It is not ready to be put online: debug mode is on, the secret key has a public fallback value and there is no CSRF protection.
+### Debug mode
+
+To turn on debug mode while developing, start the app like this:
+
+```bash
+FLASK_DEBUG=1 python3 app.py
+```
+
+### Secret key
+
+If you don't set a `SECRET_KEY` environment variable, the app makes a random one on each start, so you have to log in again after a restart. Always set your own `SECRET_KEY` if you put the app online.
 
 ## Still to do
 
 - [ ] Choose and change task priority (the database already stores it, and new tasks default to Medium)
-- [ ] Turn off debug mode by default
-- [ ] Require a real secret key
-- [ ] Add CSRF protection
+- [x] Turn off debug mode by default
+- [x] Remove the public secret key
+- [x] Add CSRF protection

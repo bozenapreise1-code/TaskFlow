@@ -5,46 +5,33 @@
   <meta name = "viewport" content="with=device-width, initial - scale =1.0">
     <title>Login</title>
 
-   <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 <body>
+<div class="container">
 
   <h1>Login To Your Account</h1>
 
   <form action = "/login" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
     <label for="username">Username</label>
-    <input
-      type="text"
-      id="username"
-      name="username"
-      required
-    >
-
-    <br><br>
+    <input type="text" id="username" name="username" required>
 
     <label for="password">Password</label>
-    <input
-        type="password"
-        id="password"
-        name="password"
-        required
-    >
-
-    <br><br>
+    <input type="password" id="password" name="password" required>
 
     <button type="submit">Login</button>
 
   </form>
 
   {% if message %}
-    <p>{ { message } }</p>
+    <p>{{ message }}</p>
   {% endif %}
 
   <p><a href="/register">Create an account</a></p>
   <p><a href="/">Back to home</a></p>
-
+</div>
 </body>
 </html>

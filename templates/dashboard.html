@@ -10,7 +10,7 @@
 <div class="container">
 
     <div class="navigation">
-        <div class="logo"TASKFLOW.></div>
+        <div class="logo">TASKFLOW.</div>
         <a href="/logout">Log out ↗</a>
     </div>
 
@@ -19,13 +19,11 @@
 
     <div class="card">
         <h2>Create a new task</h2>
+
         <form action="/add_task" method="POST">
-            <input
-                type="text"
-                name="task"
-                placeholder="What do you need to be done?"
-                required
-            >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="text" name="task" placeholder="What do you need to be done?" required>
 
             <button type="submit">+ Add task</button>
 
@@ -58,8 +56,9 @@
 
                     <div class="task-actions">
                          <form action="/complete_task/{{ task[0] }}" method="POST">
+                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                              <button type="submit" class="secondary">
-                                 {% if task[2] == 1 %}Udo{%else %}Complete{% endif %}
+                                 {% if task[2] == 1 %}Undo{%else %}Complete{% endif %}
                              </button>
                          </form>
 
@@ -68,6 +67,7 @@
                         </form>
 
                         <form action="/delete_task/{{ task[0] }} " method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="danger">Delete</button>
                         </form>
 

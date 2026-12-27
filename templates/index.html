@@ -5,41 +5,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name ="viewport" content="width=device-width, initial - scale = 1.0">
-    <title>My to do list</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 <body>
-<h1>My to-do list</h1>
-<h3> Your personal productivity space.</h3>>
+<div class="container">
+    <h1>My to-do list</h1>
+    <h3> Your personal productivity space.</h3>
 
-{% if logged_in %}
+    {% if logged_in %}
     <h2>Welcome back, {{ username }}!</h2>
-
     <p>Ready to get things done?</p>
 
-    <a href="/dashboard">
-        <button> Go to Dashboard</button>
-    </a>
-
-    <a href="/logout">
-        <button>Log out</button>
-    </a>
-
+    <a href="/dashboard"><button> Go to Dashboard</button></a>
+    <a href="/logout"><button>Log out</button></a>
 {% else %}
-
     <p>Organise your tasks and keep track of your progress.</p>
 
-    <a href="/login">
-        <button>Log in</button>
-    </a>
-
-    <a href="/register">
-        <button>Register</button>
-    </a>
+    <a href="/login"><button>Log in</button></a>
+    <a href="/register"><button>Register</button></a>
 {% endif %}
 
+</div>
 </body>
 </html>

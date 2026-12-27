@@ -1,17 +1,17 @@
-
 import os
+import secrets
 import sqlite3
 
 from flask import Flask, render_template, request, session, url_for, redirect
-from database import create_tables, DATABASE_PATH
+from flask_wtf.csrf import CSRFProtect
+from database import create_tables, get_connection
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get(
-    "SECRET_KEY",
-    "dev-only-change-this-secret-key"
-)
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+
+csrf = CSRFProtect(app)
 
 #creates database tables when the application starts
 create_tables()
@@ -39,7 +39,7 @@ def login():
         password = request.form["password"]
 
         #find the account in the database
-        with sqlite3.connect(DATABASE_PATH) as connection:
+        with sqlite3.connect(get_connection) as connection:
 
             user = connection.execute("""
             SELECT id, username, password_hash
@@ -66,7 +66,7 @@ def login():
         else:
             return render_template(
                 "login.html",
-                message = "Invalid Username or password."
+                message = "Username and password are required."
             )
     return render_template("login.html")
 
@@ -77,7 +77,7 @@ def dashboard():
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(get_connection) as connection:
 
         tasks = connection.execute("""
             SELECT id, task, completed, priority
@@ -119,7 +119,7 @@ def add_task():
         return redirect(url_for("dashboard"))
 
     #Save the task in the database
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(get_connection) as connection:
         connection.execute("""
             INSERT INTO tasks (user_id, task, priority)
             VALUES (?, ?, ?)
@@ -143,7 +143,7 @@ def register():
         if not username or not password:
             return render_template(
                 "register.html",
-                message= "Username and passssword is required"
+                message= "Username and password is required"
             )
 
         #Check password lenght
@@ -158,7 +158,7 @@ def register():
 
         try:
             #connect to SQLite database
-            with sqlite3.connect(DATABASE_PATH) as connection:
+            with sqlite3.connect(get_connection) as connection:
 
                 #insert the new account
                 connection.execute("""
@@ -186,7 +186,7 @@ def complete_task(task_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(get_connection) as connection:
 
         connection.execute("""
         UPDATE tasks
@@ -205,7 +205,7 @@ def delete_task(task_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(get_connection) as connection:
 
         connection.execute("""
             DELETE FROM tasks
@@ -221,7 +221,7 @@ def edit_task(task_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(get_connection) as connection:
 
         #find the task, but only if it belongs to this user
         task = connection.execute("""
@@ -258,4 +258,4 @@ def edit_task(task_id):
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
