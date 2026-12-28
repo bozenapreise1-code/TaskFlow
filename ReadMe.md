@@ -1,8 +1,14 @@
 # TaskFlow
 
-A small web-based task manager where each user has their own private task list.
+A web-based task manager where each user has their own private task list.
 
-**Status:** work in progress.
+**Try it live:** https://bozenapreise.pythonanywhere.com
+
+## Screenshots
+
+DASHBOARD-IMAGE-HERE
+
+EDIT-IMAGE-HERE
 
 ## Why I built it
 
@@ -12,9 +18,9 @@ This is my first project. I built it to learn more about backend development and
 
 - Register, log in and log out
 - Create, view, edit and delete tasks
+- Give each task a Low, Medium or High priority
 - Mark tasks as completed, or undo it
 - Users can only see and change their own tasks
-- Give each task a Low, Medium or High priority
 
 ## Security
 
@@ -25,7 +31,7 @@ This is my first project. I built it to learn more about backend development and
 
 ## Built with
 
-Python, Flask, Flask-WTF, SQLite, Jinja2, HTML and CSS.
+Python, Flask, Flask-WTF, SQLite, Jinja2, HTML and CSS. Tested with pytest and hosted on PythonAnywhere.
 
 ## Run it locally
 
@@ -42,21 +48,15 @@ python3 app.py
 
 Then open http://127.0.0.1:5000 in your browser. The database is created automatically on first start.
 
-### Debug mode
+To turn on debug mode while developing, run `FLASK_DEBUG=1 python3 app.py`.
 
-To turn on debug mode while developing, start the app like this:
+If you don't set a `SECRET_KEY` environment variable, the app makes a random one on each start, so you have to log in again after a restart.
+
+## Run the tests
 
 ```bash
-FLASK_DEBUG=1 python3 app.py
+pip install pytest
+python3 -m pytest
 ```
 
-### Secret key
-
-If you don't set a `SECRET_KEY` environment variable, the app makes a random one on each start, so you have to log in again after a restart. Always set your own `SECRET_KEY` if you put the app online.
-
-## Still to do
-
-- [x] Choose and change task priority
-- [x] Turn off debug mode by default
-- [x] Remove the public secret key
-- [x] Add CSRF protection
+The tests check logging in, adding and editing tasks, and that users can't delete each other's tasks. They use a temporary database, so your own tasks are safe.
