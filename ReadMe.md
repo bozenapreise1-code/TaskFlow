@@ -6,9 +6,10 @@ A web-based task manager where each user has their own private task list.
 
 ## Screenshots
 
-DASHBOARD-IMAGE-HERE
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 23 27 28" src="https://github.com/user-attachments/assets/008767a7-5444-47e4-95ff-85df6fd391dd" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 23 30 26" src="https://github.com/user-attachments/assets/446dc0c2-ea9c-4e2f-8729-f854e9cb0ac7" />
+<img width="1470" height="956" alt="Screenshot 2026-12-28 at 23 28 21" src="https://github.com/user-attachments/assets/050fe4fc-4bf5-43d9-b86e-4b577678489d" />
 
-EDIT-IMAGE-HERE
 
 ## Why I built it
 
