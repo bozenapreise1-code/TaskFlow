@@ -17,6 +17,13 @@
       <label for="task">Task description:</label>
         <input type="text" id="task" name="task" value="{{ task }}" required>
 
+        <label for="priority">Priority:</label>
+        <select id="priority" name="priority">
+            {% for level in ["Low", "Medium", "High"] %}
+                <option {% if level == priority %}selected{% endif %}>{{ level }}</option>
+            {% endfor %}
+        </select>
+
       <button type="submit">Save Changes</button>
 
     </form>

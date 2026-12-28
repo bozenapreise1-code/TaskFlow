@@ -225,7 +225,7 @@ def edit_task(task_id):
 
         #find the task, but only if it belongs to this user
         task = connection.execute("""
-            SELECT task
+            SELECT task, priority
             FROM tasks
             WHERE id = ? AND user_id = ?
         """, (task_id, session["user_id"])).fetchone()
@@ -236,14 +236,19 @@ def edit_task(task_id):
 
         #udate the task when the form is submitted
         if request.method == "POST":
-            new_task = request.form["task"].strip()
+
+            new_task = request.form.get("task", "").strip()
+            new_priority = request.form.get("priority", "Medium")
+
+            if new_priority not in ["Low", "Medium", "High"]:
+                new_priority = "Medium"
 
             if new_task:
                 connection.execute("""
                     UPDATE tasks 
-                    SET task = ? 
+                    SET task = ?, priority = ?
                     WHERE id = ? AND user_id = ?
-                """, (new_task, task_id, session["user_id"]))
+                """, (new_task, new_priority, task_id, session["user_id"]))
 
                 return redirect(url_for("dashboard"))
 
@@ -251,6 +256,7 @@ def edit_task(task_id):
     return render_template(
     "edit_task.html",
     task=task[0],
+    priority=task[1],
     task_id=task_id
     )
 

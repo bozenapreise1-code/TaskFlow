@@ -14,6 +14,7 @@ This is my first project. I built it to learn more about backend development and
 - Create, view, edit and delete tasks
 - Mark tasks as completed, or undo it
 - Users can only see and change their own tasks
+- Give each task a Low, Medium or High priority
 
 ## Security
 
@@ -55,7 +56,7 @@ If you don't set a `SECRET_KEY` environment variable, the app makes a random one
 
 ## Still to do
 
-- [ ] Choose and change task priority (the database already stores it, and new tasks default to Medium)
+- [x] Choose and change task priority
 - [x] Turn off debug mode by default
 - [x] Remove the public secret key
 - [x] Add CSRF protection
